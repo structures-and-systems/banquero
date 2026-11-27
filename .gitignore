@@ -2,6 +2,8 @@
 /tmp
 *.tmp.*
 
+.obsidian/
+
 # .NET build output
 [Bb]in/
 [Oo]bj/
