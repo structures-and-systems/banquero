@@ -19,6 +19,7 @@ and gives the simulation a shared context in which to evolve them.
 * Provide the context in which [rules](../rules/monthly-cycle.md) advance
   the simulation; this does not require every rule to live inside `World`.
 * Allow the application to inspect the resulting state for
+  [measurements](../metrics/measurements.md) and
   [presentation](../visuals/presentation.md).
 
 The application initiates steps and resets in response to

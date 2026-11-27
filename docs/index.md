@@ -14,4 +14,5 @@ of inspiration rather than a fixed plan.
 * [Rules](rules/index.md) - How simulated state changes over time.
 * [Controls](controls/index.md) - Inputs and commands for exploring a simulation.
 * [Population](population/index.md) - Creating an initial set of participants.
+* [Metrics](metrics/index.md) - Measurements and calculations derived from simulation state.
 * [Visuals](visuals/index.md) - Presenting simulation state and derived metrics.

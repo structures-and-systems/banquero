@@ -22,16 +22,19 @@ to colour: healthy is green, stressed yellow, distressed red, and
 defaulted black. Particles move and change colour as months pass, while
 defaulted borrowers remain visible.
 
-The proposed metrics are counts by status, average savings, and average
-debt. These are derived views of the population rather than additional
-participants or financial rules.
+The proposed [metrics](../metrics/measurements.md) are
+[counts by status](../metrics/borrower-status-counts.md),
+[average savings](../metrics/average-savings.md), and
+[average debt](../metrics/average-debt.md). These are derived views of the
+population rather than additional participants or financial rules.
 
 # Boundaries
 
 The application requests state changes via [controls](../controls/controls.md)
 and then presents the result. Visual mapping and metrics consume the
 model's state; the model does not depend on a rendering library or a
-particular user interface.
+particular user interface. Metrics define measurements independently
+of their presentation.
 
 # Open questions
 
