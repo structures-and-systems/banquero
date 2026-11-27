@@ -1,0 +1,17 @@
+---
+okf_version: "0.3"
+---
+
+# Simulation concepts
+
+These are draft boundaries for exploring the simulation, not a record of
+implemented features. The repository's `exploration.md` is a living source
+of inspiration rather than a fixed plan.
+
+* [Entities](entities/index.md) - Participants in the simulated world.
+* [World](world/index.md) - The simulation's shared state and context.
+* [Domain](domain/index.md) - Financial concepts and assumptions explored by the simulation.
+* [Rules](rules/index.md) - How simulated state changes over time.
+* [Controls](controls/index.md) - Inputs and commands for exploring a simulation.
+* [Population](population/index.md) - Creating an initial set of participants.
+* [Visuals](visuals/index.md) - Presenting simulation state and derived metrics.

@@ -1,3 +1,22 @@
 
 /tmp
 *.tmp.*
+
+# .NET build output
+[Bb]in/
+[Oo]bj/
+artifacts/
+
+# IDE files
+.vs/
+*.user
+*.suo
+*.sln.docstates
+
+# Test output
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# NuGet packages
+*.nupkg
+*.snupkg
