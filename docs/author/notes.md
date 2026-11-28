@@ -19,17 +19,35 @@ I am just unsure of the (additional) complexity but I am thinking that when I ne
 
 So today, I work on the UML with ECS in mind. I already started with a composition approach and I am just thinking about the data storage aspect which crossed into the idea of relational databases and ERDs - which to my mind, they are somewhat, if not totally, connected.
 
+### Initial Implementation Ideas
+
+- Entity Array: integer-indexed array
+- Component example will look like an accounting ledger; or some form of register of components used or applied to entities via composition.
+- Perhaps it can be a similar concept with "adjacency matrix"?
+
+For example, a **boolean matrix**:
+
+| entity | component1 | component2 | component3 |
+| ------ | ---------- | ---------- | ---------- |
+| 1      | false      | true       | true       |
+| 2      | true       | false      | true       |
+| 3      | true       | true       | true       |
+
+Then the "Rules" will be pure functions. Typical signature can include entity index/id and respective component data as arguments.
+
 ## Decisions and Directions
 
-- I am going for ECS. I don't know the formal design and implementation of it but I want to explore and learn.
-- I don't yet have the specific definition of the core entities (these the `world`'s participants or agents) but they will come out as I work on the domain.
-- I am currently focused on the simulation system: the `world`, `rules`, abstract `entities` and `components`.
+- **Direction:** Explore ECS (Entity Component System) as a way to learn and apply it to this project; the formal design and implementation are still to be worked out.
+- **Focus:** Continue designing the simulation system, especially the `world`, `rules`, `entities`, and `components`.
+- **Ideas to explore:** An integer-indexed entity array; a register or matrix for tracking which components belong to which entities; and rules implemented as pure functions that receive an entity index or ID and its relevant component data.
 
 ## Open Questions
 
-- How do I tie them together?
-- If I am not storing state within simulation/game objects in an OOP sense, I presume I need some kind of centralised data storage.
-- Thinking about data led me to think about ERD. My impression of ECS is it behaves somewhat similar to relational databases. I could be wrong.
+- **Domain:** What are the core entities—the world's participants or agents? Let their definitions emerge as the domain is developed.
+- **Structure and data:** How should entities, components, and rules fit together? If state is not stored in simulation/game objects in the OOP sense, where should it live?
+- **Data representation:** Is a component register or matrix a suitable way to associate components with entities?
+- **ECS and data modelling:** How is ECS related to relational databases and ERDs, if at all?
+- **Scale and complexity:** Would a traditional OOP approach actually struggle with 1,000+ participants, and would ECS add more complexity than it is worth?
 
 ---
 
