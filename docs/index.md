@@ -17,3 +17,4 @@ of inspiration rather than a fixed plan.
 * [Population](population/index.md) - Creating an initial set of participants.
 * [Metrics](metrics/index.md) - Measurements and calculations derived from simulation state.
 * [Visuals](visuals/index.md) - Presenting simulation state and derived metrics.
+* [Colours](colours/pallette.md) - The project's colour palette.

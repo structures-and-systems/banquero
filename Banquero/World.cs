@@ -6,5 +6,17 @@
         {
 
         }
+
+        public void Start()
+        {
+
+        }
+        public void End()
+        {
+
+        }
+
+        private int time;
+
     }
 }
