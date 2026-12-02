@@ -24,3 +24,7 @@ artifacts/
 # NuGet packages
 *.nupkg
 *.snupkg
+
+# Frontend dependencies and generated client
+node_modules/
+/Banquero/wwwroot/
