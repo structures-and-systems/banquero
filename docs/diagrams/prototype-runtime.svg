@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title description">
+  <title id="title">Banquero prototype runtime architecture</title>
+  <desc id="description">The React client sends HTTP requests to the ASP.NET Core API, which calls the simulation service. The service operates on the world and returns snapshots. The world uses a component store populated by the deterministic borrower population generator.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#88876F"/>
+    </marker>
+    <marker id="arrow-start" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto">
+      <path d="M10,0 L0,4 L10,8 Z" fill="#88876F"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", sans-serif; fill: #302A26; }
+      .title { font-size: 25px; font-weight: 700; }
+      .subtitle { font-size: 13px; fill: #62594F; }
+      .card-title { font-size: 16px; font-weight: 700; }
+      .card-body { font-size: 12px; }
+      .label { font-size: 11px; fill: #62594F; }
+      .small { font-size: 10px; fill: #62594F; }
+      .card { stroke: #88876F; stroke-width: 1.5; }
+      .connector { fill: none; stroke: #88876F; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="520" fill="#E4D1C4"/>
+
+  <text class="title" x="40" y="52">Banquero · Prototype runtime</text>
+  <text class="subtitle" x="40" y="78">Implemented request, simulation-state and snapshot flow · prototype architecture, not a general ECS</text>
+
+  <g aria-label="React client">
+    <rect class="card" x="40" y="132" width="250" height="142" rx="4" fill="#C5C2A5"/>
+    <text class="card-title" x="58" y="165">React client</text>
+    <text class="card-body" x="58" y="193">
+      <tspan x="58" dy="0">Controls and playback</tspan>
+      <tspan x="58" dy="20">Three.js borrower view</tspan>
+      <tspan x="58" dy="20">Status counts and averages</tspan>
+    </text>
+  </g>
+
+  <g aria-label="ASP.NET Core API">
+    <rect class="card" x="340" y="132" width="250" height="142" rx="4" fill="#C29787"/>
+    <text class="card-title" x="358" y="165">ASP.NET Core API</text>
+    <text class="card-body" x="358" y="193">
+      <tspan x="358" dy="0">Program.cs</tspan>
+      <tspan x="358" dy="20">HTTP routes and JSON</tspan>
+      <tspan x="358" dy="20">Serves built client files</tspan>
+    </text>
+  </g>
+
+  <g aria-label="Simulation service">
+    <rect class="card" x="640" y="132" width="250" height="142" rx="4" fill="#CDB596"/>
+    <text class="card-title" x="658" y="165">SimulationService</text>
+    <text class="card-body" x="658" y="193">
+      <tspan x="658" dy="0">Owns the current World</tspan>
+      <tspan x="658" dy="20">Applies commands</tspan>
+      <tspan x="658" dy="20">Builds snapshots and metrics</tspan>
+    </text>
+  </g>
+
+  <g aria-label="Simulation world">
+    <rect class="card" x="940" y="132" width="220" height="142" rx="4" fill="#B0A390"/>
+    <text class="card-title" x="958" y="165">World</text>
+    <text class="card-body" x="958" y="193">
+      <tspan x="958" dy="0">Month and controls</tspan>
+      <tspan x="958" dy="20">Monthly borrower rules</tspan>
+      <tspan x="958" dy="20">Seeded random variation</tspan>
+    </text>
+  </g>
+
+  <path class="connector" d="M290 203 H340" marker-start="url(#arrow-start)" marker-end="url(#arrow)"/>
+  <path class="connector" d="M590 203 H640" marker-start="url(#arrow-start)" marker-end="url(#arrow)"/>
+  <path class="connector" d="M890 203 H940" marker-start="url(#arrow-start)" marker-end="url(#arrow)"/>
+
+  <g aria-label="Borrower population generator">
+    <rect class="card" x="640" y="368" width="250" height="96" rx="4" fill="#E4D1C4"/>
+    <text class="card-title" x="658" y="400">BorrowerPopulation</text>
+    <text class="card-body" x="658" y="428">
+      <tspan x="658" dy="0">Creates 1,000 seeded households</tspan>
+    </text>
+  </g>
+
+  <g aria-label="Borrower component store">
+    <rect class="card" x="940" y="348" width="220" height="136" rx="4" fill="#C5C2A5"/>
+    <text class="card-title" x="958" y="380">ComponentStore</text>
+    <text class="card-body" x="958" y="408">
+      <tspan x="958" dy="0">Dictionary&lt;int, Borrower&gt;</tspan>
+      <tspan x="958" dy="20">Household state</tspan>
+    </text>
+  </g>
+
+  <path class="connector" d="M890 416 H940" marker-end="url(#arrow)"/>
+  <path class="connector" d="M1050 274 V348" marker-start="url(#arrow-start)" marker-end="url(#arrow)"/>
+
+  <text class="small" x="40" y="498">Double arrows show request/state exchange. BorrowerPopulation seeds the store; World reads and updates stored borrowers.</text>
+</svg>
