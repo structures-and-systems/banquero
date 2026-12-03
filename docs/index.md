@@ -8,6 +8,7 @@ These are draft boundaries for exploring the simulation, not a record of
 implemented features. The repository's `exploration.md` is a living source
 of inspiration rather than a fixed plan.
 
+* [Architecture](architecture/index.md) - Principles and current design direction.
 * [Vocabulary](vocabulary.md) - Working terms for the simulation and its initial domain.
 * [Entities](entities/index.md) - Participants in the simulated world.
 * [World](world/index.md) - The simulation's shared state and context.

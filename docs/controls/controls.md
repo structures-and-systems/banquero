@@ -25,8 +25,17 @@ translates commands and playback into simulation operations. The model
 defines the meaning of its inputs and steps. Playback speed is not itself
 a financial condition and should not change what one simulated month means.
 
+# Current implementation
+
+The React client uses the REST API to read the current snapshot, update
+controls, and request simulation steps. A control change can affect the next
+step of an ongoing run. See [Simulation hosting and presentation
+direction](../architecture/simulation-hosting-direction.md) for the rationale
+and trade-offs around this interaction model.
+
 # Open questions
 
 * What do the numerical playback speeds mean in real time?
-* When a control changes, does it affect only future months?
+* Is changing controls in response to observed results during a run a core
+  capability, or is a run better understood as a fixed scenario?
 * Does reset retain the chosen inputs or restore their initial values?

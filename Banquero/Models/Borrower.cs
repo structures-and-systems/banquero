@@ -13,4 +13,11 @@ namespace Banquero.Models
         public required double MonthlyPayment { get; set; }
         public required BorrowerStatus Status { get; set; }
     }
+    public enum BorrowerStatus
+    {
+        Healthy,
+        Stressed,
+        Distressed,
+        Defaulted
+    }
 }
