@@ -11,7 +11,18 @@ questions; this README explains how the current prototype is put together.
 
 ## Run locally
 
-Requires the .NET 10 SDK and Node.js.
+Requires the .NET 10 SDK, Node.js, npm, and curl.
+
+On Linux, start both the simulation API and React client with:
+
+```bash
+./run-dev.sh
+```
+
+Open `http://localhost:5173/`. The script restores client dependencies when
+needed, waits for the API, and stops both servers when you press Ctrl+C.
+
+To start the services manually (including on Windows):
 
 1. In one terminal, start the simulation API:
 
@@ -23,7 +34,7 @@ Requires the .NET 10 SDK and Node.js.
 
    ```powershell
    cd .\client
-   npm install
+   npm ci
    npm run dev
    ```
 
