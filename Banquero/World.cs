@@ -7,20 +7,20 @@ namespace Banquero
     {
         private readonly Random _random;
 
-        public World(ComponentStore components, int randomSeed, SimulationControls controls)
+        public World(ComponentStore<Borrower> components, int randomSeed, SimulationControls controls)
         {
             Components = components;
             _random = new Random(randomSeed);
             Controls = controls;
-            Entities = components.Borrowers.Select(borrower => borrower.Id).ToArray();
+            Entities = components.Components.Select(borrower => borrower.Id).ToArray();
         }
 
         public int[] Entities { get; }
         public int Time { get; private set; }
-        public IReadOnlyCollection<Borrower> Borrowers => Components.Borrowers;
+        public IReadOnlyCollection<Borrower> Borrowers => Components.Components;
         public SimulationControls Controls { get; private set; }
 
-        private ComponentStore Components { get; }
+        private ComponentStore<Borrower> Components { get; }
 
         public void SetControls(SimulationControls controls)
         {

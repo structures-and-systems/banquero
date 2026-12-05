@@ -2,7 +2,7 @@
 title: ECS Mental Model
 description: A practical mental model for exploring Entity-Component-System architecture in Banquero.
 status: draft
-tags: [ECS, architecture, mental model]
+tags: [ECS, architecture, mental-model]
 ---
 
 # ECS Mental Model

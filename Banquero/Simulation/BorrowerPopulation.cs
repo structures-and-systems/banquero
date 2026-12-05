@@ -11,7 +11,7 @@ namespace Banquero.Simulation
         {
             const int seed = 41;
             var random = new Random(seed);
-            var components = new ComponentStore();
+            var components = new ComponentStore<Borrower>();
 
             for (var id = 1; id <= PopulationSize; id++)
             {

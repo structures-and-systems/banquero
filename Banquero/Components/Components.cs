@@ -1,19 +1,37 @@
-using Banquero.Models;
 
 namespace Banquero.Components
 {
-    public sealed class ComponentStore
+    /// <summary>
+    /// Generic Component interface.
+    /// <br/>
+    /// Specifying the minimum required fields for components.
+    /// </summary>
+    public interface IComponent
     {
-        private readonly Dictionary<int, Borrower> _borrowers = [];
+        // This might cause indirection later when I read back the code.
+        // I just abstracted the sample component (Borrower) to a generic interface.
+        // 06 Dec 2026
+        int Id { get; }
+    }
 
-        public IReadOnlyCollection<Borrower> Borrowers => _borrowers.Values;
-
-        public void Add(Borrower borrower)
+    public sealed class ComponentStore<TComponent> where TComponent : IComponent
+    {
+        /// <summary>
+        /// Stores and manages components of a specific type.
+        /// </summary>
+        public ComponentStore()
         {
-            if (!_borrowers.TryAdd(borrower.Id, borrower))
+            // TODO: placeholder
+        }
+        public IReadOnlyCollection<TComponent> Components => _components.Values;
+        public void Add(TComponent NewComponent)
+        {
+            if (!_components.TryAdd(NewComponent.Id, NewComponent))
             {
-                throw new InvalidOperationException($"Borrower {borrower.Id} already exists.");
+                throw new InvalidOperationException($"Compoent {NewComponent.Id} already exists.");
             }
         }
+
+        private readonly Dictionary<int, TComponent> _components = [];
     }
 }

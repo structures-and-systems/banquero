@@ -1,6 +1,8 @@
+using Banquero.Components;
+
 namespace Banquero.Models
 {
-    public sealed class Borrower
+    public sealed class Borrower : IComponent
     {
         public required int Id { get; init; }
         public required double BaseIncome { get; init; }
