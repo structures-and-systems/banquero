@@ -52,8 +52,8 @@ The calculation can run without a report.
 - It is ALWAYS easy to add functionality and pile up code on top of another BUT this is NOT the right approach for long-term maintainability.
 - Be careful when making additions or extensions as it is easy to introduce complexity, hidden coupling and duplications (among other issues) and can go downhill from there.
 - Regularly review the codebase.
-- Flag potential sources of technical debt and suggest appropriate refactoring actions.
-- Avoid quick and "dirty"fixes that can compromise long-term code quality.
+- Flag potential sources of technical debt and suggest appropriate refactoring actions. Ask for explicit permission to proceed.
+- Avoid quick and "dirty" fixes that can compromise long-term code quality.
 
 ## Architecture Conformance Gate
 
@@ -67,5 +67,5 @@ Before implementing a change:
 - Check that dependencies follow the architecture direction and that the
   change does not give a component work outside its responsibility.
 - If ownership is unclear or a principle appears to conflict with the
-  requirement, flag it for review before coding rather than silently choosing
-  an exception.
+  requirement, STOP for review and WAIT for EXPLICIT guidance before coding rather than silently choosing
+  an exception. ASK for EXPLICIT permission before proceeding.

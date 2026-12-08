@@ -7,6 +7,16 @@ dotnet_root="${DOTNET_ROOT:-$HOME/dotnet/sdk}"
 dotnet_host="$dotnet_root/dotnet"
 api_pid=""
 vite_pid=""
+
+if [[ -z "${DOTNET_ROOT:-}" && ! -x "$dotnet_host" ]]; then
+    case "$(uname -s)" in
+        MINGW*|MSYS*|UCRT*|CYGWIN*)
+            dotnet_root="/c/Program Files/dotnet"
+            dotnet_host="$dotnet_root/dotnet"
+            ;;
+    esac
+fi
+
 export DOTNET_ROOT="$dotnet_root"
 
 if [[ ! -x "$dotnet_host" ]]; then

@@ -4,6 +4,7 @@
     "rollForward": "latestFeature",
     "paths": [
       "/home/icomanman/dotnet/sdk",
+      "C:\\Program Files\\dotnet",
       "$host$"
     ]
   }
