@@ -2,6 +2,7 @@ using Banquero.Models;
 
 namespace Banquero.Simulation
 {
+    // Positional records with implicit "init-only" properties and deconstructors
     public sealed record SimulationSnapshot(
         int Month,
         SimulationControls Controls,

@@ -59,7 +59,6 @@ namespace Banquero.Simulation
 
         private static double NextBetween(Random random, double minimum, double maximum) =>
             minimum + (random.NextDouble() * (maximum - minimum));
-
         private enum BorrowerArchetype
         {
             Stable,

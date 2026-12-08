@@ -31,6 +31,10 @@ namespace Banquero.Components
                 throw new InvalidOperationException($"Compoent {NewComponent.Id} already exists.");
             }
         }
+        public void Remove(int componentId)
+        {
+            // TODO
+        }
 
         private readonly Dictionary<int, TComponent> _components = [];
     }

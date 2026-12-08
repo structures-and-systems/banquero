@@ -155,7 +155,7 @@ Whenever adding new features:
 
 - Keep responsibilities separated.
 - Prefer composition over large monolithic classes.
-- Minimize coupling.
+- Minimise coupling.
 - Keep dependencies flowing one direction.
 - Avoid circular dependencies.
 

@@ -4,9 +4,6 @@ namespace Banquero.Simulation
 {
     public sealed class SimulationService
     {
-        private readonly object _sync = new();
-        private World _world = BorrowerPopulation.CreateDefault();
-
         public SimulationSnapshot GetSnapshot()
         {
             lock (_sync)
@@ -51,6 +48,7 @@ namespace Banquero.Simulation
             }
         }
 
+        #region Private Methods
         private SimulationSnapshot CreateSnapshot()
         {
             var borrowers = _world.Borrowers
@@ -74,5 +72,8 @@ namespace Banquero.Simulation
 
             return new SimulationSnapshot(_world.Time, _world.Controls, metrics, borrowers);
         }
+        private readonly object _sync = new();
+        private World _world = BorrowerPopulation.CreateDefault();
+        #endregion
     }
 }
