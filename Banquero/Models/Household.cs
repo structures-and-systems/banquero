@@ -6,9 +6,20 @@ namespace Banquero.Models
     {
         public Household()
         {
-
+            // TODO: seed the properties
         }
-        public required int Id { get; }
-        public required double Income {get; init}
+        public required int Id { get; init; }
+        public required double Expenses { get; set; }
+        public required double Income { get; set; }
+        public required double Savings { get; set; }
+        public Tier Tier { get; set; }
+    }
+
+    public enum Tier
+    {
+        Lower,
+        Middle,
+        Upper,
+        Bankrupt
     }
 }
