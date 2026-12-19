@@ -1,4 +1,8 @@
 
+# user
+/tmp
+*.pdf
+
 # Build output
 [Bb]in/
 [Oo]bj/
