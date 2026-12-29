@@ -31,6 +31,15 @@ namespace Banquero.Components
                 throw new InvalidOperationException($"Compoent {NewComponent.Id} already exists.");
             }
         }
+        public TComponent Get(int componentId)
+        {
+            if (_components.TryGetValue(componentId, out var component))
+            {
+                return component;
+            }
+            throw new KeyNotFoundException($"Component {componentId} not found.");
+        }
+
         public void Remove(int componentId)
         {
             // TODO
