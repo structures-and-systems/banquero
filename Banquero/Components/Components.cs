@@ -24,7 +24,6 @@ namespace Banquero.Components
       // TODO: placeholder
     }
     public IReadOnlyCollection<TComponent> Components => _components.Values;
-
     public TComponent GetById(int componentId)
     {
       if (_components.TryGetValue(componentId, out var component))

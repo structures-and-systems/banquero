@@ -5,47 +5,29 @@ namespace Banquero.Systems
 {
   public sealed class SimpleWorld
   {
-    public int[] HouseholdEntities;
-    public ComponentStore<Household> HouseholdStore;
-    public SimpleWorld(int InitEntities)
+    public SimpleWorld(int NumberOfEntities)
     {
-      HouseholdEntities = new int[InitEntities];
+      HouseholdEntities = new int[NumberOfEntities];
       HouseholdStore = new ComponentStore<Household>();
-      InitHouseholds(InitEntities);
+      InitHouseholds(NumberOfEntities);
     }
-    public void MoveTier(Household Household, Tier NewTier)
+    public void Start()
     {
-      Household.Tier = NewTier;
+
     }
-    public void UpdateIncome(Household Household, double Increment, double Percentage = 0.0)
+    public void End()
     {
-      if (Percentage == 0.0)
-      {
-        Household.Income += Increment + Household.Income;
-      }
-      else
-      {
-        Household.Income += Household.Income * Percentage;
-      }
-      return;
+
     }
-    public void UpdateExpenses(Household Household, double Increment, double Percentage = 0.0)
+    public void Step()
     {
-      if (Percentage == 0.0)
-      {
-        Household.Income += Increment + Household.Income;
-      }
-      else
-      {
-        Household.Income += Household.Income * Percentage;
-      }
-      return;
+
     }
 
-    private void InitHouseholds(int _initEntities)
+    private void InitHouseholds(int NumberOfEntities)
     {
       // Init household entities and store
-      for (int i = 0; i < _initEntities; i++)
+      for (int i = 0; i < NumberOfEntities; i++)
       {
         HouseholdEntities[i] = i;
         HouseholdStore.Add(new Household(i));
@@ -60,5 +42,7 @@ namespace Banquero.Systems
         Console.WriteLine($"Savings: {_h.Savings}");
       }
     }
+    private readonly int[] HouseholdEntities;
+    private readonly ComponentStore<Household> HouseholdStore;
   }
 }
