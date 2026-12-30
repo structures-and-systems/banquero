@@ -5,23 +5,37 @@ namespace Banquero.Systems
 {
   public sealed class SimpleWorld
   {
-    public SimpleWorld(int NumberOfEntities)
+    public SimpleWorld(int NumberOfEntities, int _totalCycles)
     {
       HouseholdEntities = new int[NumberOfEntities];
-      HouseholdStore = new ComponentStore<Household>();
+      Households = new ComponentStore<Household>();
+      HS = new HouseholdSystems();
+      TotalCycles = _totalCycles;
       InitHouseholds(NumberOfEntities);
     }
     public void Start()
     {
-
+      for (int cycle = 0; cycle < TotalCycles; cycle++)
+      {
+        Step();
+      }
     }
     public void End()
     {
-
+      LogStats();
     }
+    /// <summary>
+    /// This is where everything "happens".
+    /// <br/>
+    /// We will execute the systems here to operate on our data.
+    /// </summary>
     public void Step()
     {
-
+      for (int i = 0; i < HouseholdEntities.Length; i++)
+      {
+        Household _h = Households.GetById(HouseholdEntities[i]);
+        HS.Resolve(_h);
+      }
     }
 
     private void InitHouseholds(int NumberOfEntities)
@@ -30,19 +44,34 @@ namespace Banquero.Systems
       for (int i = 0; i < NumberOfEntities; i++)
       {
         HouseholdEntities[i] = i;
-        HouseholdStore.Add(new Household(i));
+        Households.Add(new Household(i));
       }
 
       foreach (int _id in HouseholdEntities)
       {
-        Household _h = HouseholdStore.GetById(_id);
+        Household _h = Households.GetById(_id);
         Console.WriteLine($"Household {_h.Id} initialised.");
         Console.WriteLine($"Income: {_h.Income}");
         Console.WriteLine($"Expenses: {_h.Expenses}");
         Console.WriteLine($"Savings: {_h.Savings}");
+        Console.WriteLine($"Tier: {_h.Tier}");
       }
     }
+    private void LogStats()
+    {
+      foreach (int _id in HouseholdEntities)
+      {
+        Household _h = Households.GetById(_id);
+        Console.WriteLine($"Household {_h.Id} stats:");
+        Console.WriteLine($"Income: {_h.Income}");
+        Console.WriteLine($"Expenses: {_h.Expenses}");
+        Console.WriteLine($"Savings: {_h.Savings}");
+        Console.WriteLine($"Tier: {_h.Tier}");
+      }
+    }
+    private readonly int TotalCycles;
     private readonly int[] HouseholdEntities;
-    private readonly ComponentStore<Household> HouseholdStore;
+    private readonly ComponentStore<Household> Households;
+    private readonly HouseholdSystems HS;
   }
 }

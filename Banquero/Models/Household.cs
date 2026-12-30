@@ -14,10 +14,9 @@ namespace Banquero.Models
       Savings = Random.Shared.NextDouble() * 1000;
     }
     public int Id { get; init; }
-    public double Expenses { get; set; }
-    public double Income { get; set; }
-    public double Savings { get; set; } = 0.0;
-    public Tier Tier { get; set; }
+    public int NegativeCycles = 0;
+    public double Expenses, Income, Savings = 0.0;
+    public Tier Tier;
   }
 
   public enum Tier
