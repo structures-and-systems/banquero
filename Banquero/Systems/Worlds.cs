@@ -1,17 +1,23 @@
 using Banquero.Components;
+using Banquero.Config;
 using Banquero.Models;
 
 namespace Banquero.Systems
 {
   public sealed class SimpleWorld
   {
-    public SimpleWorld(int NumberOfEntities, int _totalCycles)
+    public SimpleWorld(AppSettings _settings)
     {
-      HouseholdEntities = new int[NumberOfEntities];
+      int _numberOfEntities = _settings.World.NumberOfEntities;
+      int _totalCycles = _settings.World.TotalCycles;
+      int _tierCycle = _settings.Household.TierCycle;
+      int _incomeFactor = _settings.Household.IncomeFactor;
+
+      HouseholdEntities = new int[_numberOfEntities];
       Households = new ComponentStore<Household>();
-      HS = new HouseholdSystems();
+      HS = new HouseholdSystems(_tierCycle, _incomeFactor);
       TotalCycles = _totalCycles;
-      InitHouseholds(NumberOfEntities);
+      InitHouseholds(_numberOfEntities);
     }
     public void Start()
     {

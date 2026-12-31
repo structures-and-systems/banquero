@@ -2,7 +2,7 @@ using Banquero.Models;
 
 namespace Banquero.Systems
 {
-  public sealed class HouseholdSystems(int _tierCycle = 6, int _incomeFactor = 10)
+  public sealed class HouseholdSystems(int _tierCycle, int _incomeFactor)
   {
     public void Resolve(Household Household)
     {
