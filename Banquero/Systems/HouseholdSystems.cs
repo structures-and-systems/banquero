@@ -2,7 +2,7 @@ using Banquero.Models;
 
 namespace Banquero.Systems
 {
-  public sealed class HouseholdSystems(int _tierThreshold = 6, int _incomeFactor = 10)
+  public sealed class HouseholdSystems(int _tierCycle = 6, int _incomeFactor = 10)
   {
     public void Resolve(Household Household)
     {
@@ -11,14 +11,14 @@ namespace Banquero.Systems
       Household.Savings = Household.Income - Household.Expenses;
       if (Household.Savings < 0) Household.NegativeCycles++;
 
-      if (Household.NegativeCycles > TierThreshold)
+      if (Household.NegativeCycles > TierCycle)
       {
         MoveTier(Household, Household.Tier--);
       }
 
       if (Household.Tier != Tier.Upper)
       {
-        if (Household.Savings > (Household.Expenses * TierThreshold))
+        if (Household.Savings > (Household.Expenses * TierCycle))
           MoveTier(Household, Household.Tier++);
       }
     }
@@ -52,7 +52,7 @@ namespace Banquero.Systems
       return;
     }
     // 
-    public readonly int TierThreshold = _tierThreshold;
+    public readonly int TierCycle = _tierCycle;
     public readonly int IncomeFactor = _incomeFactor;
   }
 }

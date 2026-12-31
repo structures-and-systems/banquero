@@ -15,11 +15,14 @@ status: live
 
 * When income + savings is less than expenses, the difference is counted as debt.
 
-* Debt is counted as negative savings. 
+* Debt is counted as negative savings.
 
-* When the "abs(debt)" exceeds household income by a factor ("IncomeFactor"), the household moves a tier lower after ("TierThreshold") cycles. I track this using "NegativeCycles" - every cycle that the household has negative savings.
+* When the "abs(debt)" exceeds household income by a factor (`IncomeFactor`), the household moves a tier lower after (`TierCycle`) cycles. I track this using `NegativeCycles` - every cycle that the household has negative savings.
 
-* When households sustain savings of "IncomeFactor" times their expenses, they move up a tier.
+* When households sustain savings of `IncomeFactor` times their expenses, they move up a tier after the same `TierCycle` cycles.
+
+* Income increases are determined by a random value within the `IncomeIncreaseRange`.
+* Lifestyle inflation is set at a fixed rate and affects household expenses over time.
 
 ---
 
