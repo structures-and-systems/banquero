@@ -1,0 +1,58 @@
+using Banquero.Models;
+
+namespace Banquero.Systems
+{
+  public sealed class HouseholdSystems(int _tierCycle, int _incomeFactor)
+  {
+    public void Resolve(Household Household)
+    {
+      if (Household.Tier == Tier.Bankrupt) return;
+
+      Household.Savings = Household.Income - Household.Expenses;
+      if (Household.Savings < 0) Household.NegativeCycles++;
+
+      if (Household.NegativeCycles > TierCycle)
+      {
+        MoveTier(Household, Household.Tier--);
+      }
+
+      if (Household.Tier != Tier.Upper)
+      {
+        if (Household.Savings > (Household.Expenses * TierCycle))
+          MoveTier(Household, Household.Tier++);
+      }
+    }
+    // 
+    public static void MoveTier(Household Household, Tier NewTier)
+    {
+      Household.Tier = NewTier;
+    }
+    public static void UpdateIncome(Household Household, double Increment, double Percentage = 0.0)
+    {
+      if (Percentage == 0.0)
+      {
+        Household.Income += Increment + Household.Income;
+      }
+      else
+      {
+        Household.Income += Household.Income * Percentage;
+      }
+      return;
+    }
+    public static void UpdateExpenses(Household Household, double Increment, double Percentage = 0.0)
+    {
+      if (Percentage == 0.0)
+      {
+        Household.Expenses += Increment + Household.Expenses;
+      }
+      else
+      {
+        Household.Expenses += Household.Income * Percentage;
+      }
+      return;
+    }
+    // 
+    public readonly int TierCycle = _tierCycle;
+    public readonly int IncomeFactor = _incomeFactor;
+  }
+}
