@@ -9,19 +9,16 @@ namespace Banquero.Systems
     public SimpleWorld(AppSettings _settings)
     {
       int _numberOfEntities = _settings.World.NumberOfEntities;
-      int _totalCycles = _settings.World.TotalCycles;
-      int _tierCycle = _settings.Household.TierCycle;
-      int _incomeFactor = _settings.Household.IncomeFactor;
-
-      HouseholdEntities = new int[_numberOfEntities];
-      Households = new ComponentStore<Household>();
-      HS = new HouseholdSystems(_tierCycle, _incomeFactor);
-      TotalCycles = _totalCycles;
+      HouseholdSettings _householdSettings = _settings.Household;
+      _householdEntities = new int[_numberOfEntities];
+      _households = new ComponentStore<Household>();
+      _hs = new HouseholdSystems(_householdSettings);
+      _totalCycles = _settings.World.TotalCycles;
       InitHouseholds(_numberOfEntities);
     }
     public void Start()
     {
-      for (int cycle = 0; cycle < TotalCycles; cycle++)
+      for (int cycle = 0; cycle < _totalCycles; cycle++)
       {
         Step();
       }
@@ -37,10 +34,10 @@ namespace Banquero.Systems
     /// </summary>
     public void Step()
     {
-      for (int i = 0; i < HouseholdEntities.Length; i++)
+      for (int i = 0; i < _householdEntities.Length; i++)
       {
-        Household _h = Households.GetById(HouseholdEntities[i]);
-        HS.Resolve(_h);
+        Household _h = _households.GetById(_householdEntities[i]);
+        _hs.Resolve(_h);
       }
     }
 
@@ -49,13 +46,13 @@ namespace Banquero.Systems
       // Init household entities and store
       for (int i = 0; i < NumberOfEntities; i++)
       {
-        HouseholdEntities[i] = i;
-        Households.Add(new Household(i));
+        _householdEntities[i] = i;
+        _households.Add(new Household(i));
       }
 
-      foreach (int _id in HouseholdEntities)
+      foreach (int _id in _householdEntities)
       {
-        Household _h = Households.GetById(_id);
+        Household _h = _households.GetById(_id);
         Console.WriteLine($"Household {_h.Id} initialised.");
         Console.WriteLine($"Income: {_h.Income}");
         Console.WriteLine($"Expenses: {_h.Expenses}");
@@ -65,9 +62,9 @@ namespace Banquero.Systems
     }
     private void LogStats()
     {
-      foreach (int _id in HouseholdEntities)
+      foreach (int _id in _householdEntities)
       {
-        Household _h = Households.GetById(_id);
+        Household _h = _households.GetById(_id);
         Console.WriteLine($"Household {_h.Id} stats:");
         Console.WriteLine($"Income: {_h.Income}");
         Console.WriteLine($"Expenses: {_h.Expenses}");
@@ -75,9 +72,9 @@ namespace Banquero.Systems
         Console.WriteLine($"Tier: {_h.Tier}");
       }
     }
-    private readonly int TotalCycles;
-    private readonly int[] HouseholdEntities;
-    private readonly ComponentStore<Household> Households;
-    private readonly HouseholdSystems HS;
+    private readonly int _totalCycles;
+    private readonly int[] _householdEntities;
+    private readonly ComponentStore<Household> _households;
+    private readonly HouseholdSystems _hs;
   }
 }

@@ -1,9 +1,15 @@
+using Banquero.Config;
 using Banquero.Models;
 
 namespace Banquero.Systems
 {
-  public sealed class HouseholdSystems(int _tierCycle, int _incomeFactor)
+  public sealed class HouseholdSystems
   {
+    public HouseholdSystems(HouseholdSettings _settings)
+    {
+      TierCycle = _settings.TierCycle;
+      IncomeFactor = _settings.IncomeFactor;
+    }
     public void Resolve(Household Household)
     {
       if (Household.Tier == Tier.Bankrupt) return;
@@ -27,32 +33,32 @@ namespace Banquero.Systems
     {
       Household.Tier = NewTier;
     }
-    public static void UpdateIncome(Household Household, double Increment, double Percentage = 0.0)
+    public static void UpdateIncome(Household Household, double Percentage, double Increment = 0.0)
     {
-      if (Percentage == 0.0)
-      {
-        Household.Income += Increment + Household.Income;
-      }
-      else
+      if (Increment == 0.0)
       {
         Household.Income += Household.Income * Percentage;
       }
+      else
+      {
+        Household.Income += Increment + Household.Income;
+      }
       return;
     }
-    public static void UpdateExpenses(Household Household, double Increment, double Percentage = 0.0)
+    public static void UpdateExpenses(Household Household, double Percentage, double Increment = 0.0)
     {
-      if (Percentage == 0.0)
+      if (Increment == 0.0)
       {
-        Household.Expenses += Increment + Household.Expenses;
+        Household.Expenses += Household.Income * Percentage;
       }
       else
       {
-        Household.Expenses += Household.Income * Percentage;
+        Household.Expenses += Increment + Household.Expenses;
       }
       return;
     }
     // 
-    public readonly int TierCycle = _tierCycle;
-    public readonly int IncomeFactor = _incomeFactor;
+    public readonly int TierCycle;
+    public readonly int IncomeFactor;
   }
 }
