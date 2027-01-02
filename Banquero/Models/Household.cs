@@ -21,9 +21,9 @@ namespace Banquero.Models
 
   public enum Tier
   {
+    Bankrupt,
     Lower,
     Middle,
-    Upper,
-    Bankrupt
+    Upper
   }
 }

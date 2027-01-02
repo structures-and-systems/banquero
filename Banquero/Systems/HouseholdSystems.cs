@@ -14,18 +14,25 @@ namespace Banquero.Systems
     {
       if (Household.Tier == Tier.Bankrupt) return;
 
-      Household.Savings = Household.Income - Household.Expenses;
+      Household.Savings += Household.Income - Household.Expenses;
       if (Household.Savings < 0) Household.NegativeCycles++;
+      else Household.NegativeCycles = 0;
 
       if (Household.NegativeCycles > TierCycle)
       {
-        MoveTier(Household, Household.Tier--);
+        Tier _newTier = Household.Tier - 1;
+        MoveTier(Household, _newTier);
+        return;
       }
 
       if (Household.Tier != Tier.Upper)
       {
         if (Household.Savings > (Household.Expenses * TierCycle))
-          MoveTier(Household, Household.Tier++);
+        {
+          Tier _newTier = Household.Tier + 1;
+          MoveTier(Household, _newTier);
+          return;
+        }
       }
     }
     // 
@@ -49,7 +56,7 @@ namespace Banquero.Systems
     {
       if (Increment == 0.0)
       {
-        Household.Expenses += Household.Income * Percentage;
+        Household.Expenses += Household.Expenses * Percentage;
       }
       else
       {

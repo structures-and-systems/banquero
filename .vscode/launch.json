@@ -11,6 +11,20 @@
       "projectPath": "/home/icomanman/game-dev/banquero/Banquero/Banquero.csproj",
       "launchProfileName": "Banquero",
       "launchConfigurationId": "Banquero"
+    },
+    {
+      // Runs the built DLL directly, bypassing the project lookup in the C# extension.
+      // Run `dotnet build .\Banquero\Banquero.csproj` first so the DLL is up to date.
+      "name": "WinBanquero",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}/Banquero/bin/Debug/net10.0/Banquero.dll",
+      "cwd": "${workspaceFolder}/Banquero",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "console": "internalConsole",
+      "stopAtEntry": false
     }
   ]
 }
